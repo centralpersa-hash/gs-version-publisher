@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela Nova - GS Version Publisher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+        .glass { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); }
+        .section-header { font-size: 1.1rem; letter-spacing: -0.025em; }
+        .metric-card { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .metric-card:hover { transform: translateY(-4px); }
+        .nav-active { border-bottom: 3px solid #3b82f6; font-weight: 600; }
+        .version-badge { font-size: 0.75rem; padding: 0.1rem 0.5rem; }
+        .github-green { color: #238636; }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+    <!-- Navbar -->
+    <nav class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur-lg sticky top-0 z-50">
+        <div class="max-w-screen-xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-x-4">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-sync-alt text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-3xl font-semibold tracking-tighter">GS Publisher</span>
+                        <span class="text-xs text-zinc-500 font-mono block -mt-1">v0.1.0</span>
+                    </div>
+                </div>
+                <div class="px-3 py-1 bg-zinc-800 text-emerald-400 text-xs font-mono rounded-full flex items-center gap-x-1.5">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    CONECTADO
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-x-4">
+                <!-- GitHub User -->
+                <div class="flex items-center gap-x-3 bg-zinc-900 px-4 py-2 rounded-3xl border border-zinc-800">
+                    <img src="https://avatars.githubusercontent.com/u/273719837?v=4" class="w-8 h-8 rounded-2xl ring-2 ring-zinc-700" alt="Avatar">
+                    <div class="text-sm">
+                        <div class="font-semibold">centralpersa-hash</div>
+                        <div class="text-[10px] text-zinc-500 -mt-0.5">GitHub • Conector Ativo</div>
+                    </div>
+                </div>
+                
+                <button onclick="showProfileModal()" 
+                        class="px-5 py-2.5 text-sm font-medium bg-white text-zinc-900 hover:bg-zinc-100 transition-colors rounded-3xl flex items-center gap-x-2 shadow-sm">
+                    <i class="fas fa-user text-xs"></i>
+                    <span>Perfil</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-screen-xl mx-auto px-6 pt-8 pb-12">
+        
+        <!-- Header -->
+        <div class="flex items-end justify-between mb-8">
+            <div>
+                <div class="flex items-center gap-x-3">
+                    <h1 class="text-5xl font-display font-semibold tracking-tighter">Tela Nova de Gerenciamento</h1>
+                    <div class="px-4 py-1 bg-blue-900/50 text-blue-400 text-sm font-medium rounded-3xl flex items-center gap-2">
+                        <i class="fas fa-rocket"></i>
+                        <span>PRIMEIRO PASSO CONCLUÍDO</span>
+                    </div>
+                </div>
+                <p class="text-xl text-zinc-400 mt-2 max-w-xl">Versionamento automático • GitHub Actions • Google Apps Script /exec</p>
+            </div>
+            
+            <div class="flex gap-x-3">
+                <button onclick="triggerVersioning()" 
+                        class="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 transition-all text-white font-semibold rounded-3xl flex items-center gap-x-3 shadow-lg shadow-blue-900/30">
+                    <i class="fas fa-code-branch"></i>
+                    <span>Versionar Código Agora</span>
+                </button>
+                
+                <button onclick="triggerGitHubAction()" 
+                        class="px-6 py-3 bg-zinc-800 hover:bg-zinc-700 transition-colors text-white font-semibold rounded-3xl flex items-center gap-x-3 border border-zinc-700">
+                    <i class="fas fa-play"></i>
+                    <span>Executar GitHub Action</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Metrics -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-5 mb-8">
+            <div class="metric-card bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+                <div class="flex justify-between">
+                    <div>
+                        <div class="text-sm text-zinc-500">VERSÕES NO GITHUB</div>
+                        <div class="text-4xl font-semibold font-display mt-2">12</div>
+                    </div>
+                    <i class="fas fa-code-branch text-4xl text-blue-500/70"></i>
+                </div>
+                <div class="mt-4 text-emerald-400 text-sm flex items-center gap-1">
+                    <i class="fas fa-arrow-trend-up"></i> <span>+3 esta semana</span>
+                </div>
+            </div>
+            
+            <div class="metric-card bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+                <div class="flex justify-between">
+                    <div>
+                        <div class="text-sm text-zinc-500">PUBLICAÇÕES GS</div>
+                        <div class="text-4xl font-semibold font-display mt-2">8</div>
+                    </div>
+                    <i class="fas fa-globe text-4xl text-emerald-500/70"></i>
+                </div>
+                <div class="mt-4 text-emerald-400 text-sm flex items-center gap-1">
+                    <i class="fas fa-check-circle"></i> <span>Todas ativas</span>
+                </div>
+            </div>
+            
+            <div class="metric-card bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+                <div class="flex justify-between">
+                    <div>
+                        <div class="text-sm text-zinc-500">AÇÕES GITHUB</div>
+                        <div class="text-4xl font-semibold font-display mt-2">24</div>
+                    </div>
+                    <i class="fas fa-robot text-4xl text-violet-500/70"></i>
+                </div>
+                <div class="mt-4 text-emerald-400 text-sm flex items-center gap-1">
+                    <i class="fas fa-sync"></i> <span>Última: há 2h</span>
+                </div>
+            </div>
+            
+            <div class="metric-card bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+                <div class="flex justify-between">
+                    <div>
+                        <div class="text-sm text-zinc-500">LINK /EXEC</div>
+                        <div class="text-2xl font-semibold font-display mt-2 text-emerald-400">Ativo</div>
+                    </div>
+                    <i class="fas fa-link text-4xl text-emerald-500/70"></i>
+                </div>
+                <div class="mt-4">
+                    <a href="#" onclick="copyExecLink(); return false;" class="text-xs bg-emerald-900/50 text-emerald-300 px-3 py-1 rounded-2xl hover:bg-emerald-900 transition-colors flex items-center gap-2 w-fit">
+                        <i class="fas fa-copy"></i> <span class="font-mono">/exec?version=latest</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- GitHub Panel -->
+            <div class="lg:col-span-5 bg-zinc-900 border border-zinc-800 rounded-3xl p-7">
+                <div class="flex items-center justify-between mb-5">
+                    <div class="flex items-center gap-x-3">
+                        <i class="fab fa-github text-3xl"></i>
+                        <div>
+                            <div class="section-header font-semibold">GitHub • Conector</div>
+                            <div class="text-xs text-zinc-500">Acesso via ferramenta conectada</div>
+                        </div>
+                    </div>
+                    <div class="px-3 py-1 text-xs bg-emerald-900 text-emerald-300 rounded-2xl flex items-center gap-1">
+                        <i class="fas fa-check"></i> <span>Conectado</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="bg-zinc-950 rounded-2xl p-4 border border-zinc-800">
+                        <div class="text-xs uppercase tracking-[1px] text-zinc-500 mb-1">Repositório Ativo</div>
+                        <div class="flex items-center justify-between">
+                            <div class="font-mono text-sm text-blue-400">centralpersa-hash/gs-version-publisher</div>
+                            <a href="https://github.com/centralpersa-hash/gs-version-publisher" target="_blank" class="text-blue-400 hover:text-blue-300 text-xs flex items-center gap-1">
+                                ABRIR <i class="fas fa-external-link-alt text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div onclick="listBranches()" class="cursor-pointer bg-zinc-950 hover:bg-zinc-800 transition-colors border border-zinc-800 rounded-2xl p-4">
+                            <div class="flex items-center gap-2 text-sm">
+                                <i class="fas fa-code-branch text-blue-400"></i>
+                                <span class="font-medium">Branches</span>
+                            </div>
+                            <div class="text-3xl font-semibold mt-2 font-display">4</div>
+                            <div class="text-xs text-zinc-500">main, dev, feature/ui, v1.2</div>
+                        </div>
+                        
+                        <div onclick="listCommits()" class="cursor-pointer bg-zinc-950 hover:bg-zinc-800 transition-colors border border-zinc-800 rounded-2xl p-4">
+                            <div class="flex items-center gap-2 text-sm">
+                                <i class="fas fa-history text-violet-400"></i>
+                                <span class="font-medium">Commits</span>
+                            </div>
+                            <div class="text-3xl font-semibold mt-2 font-display">47</div>
+                            <div class="text-xs text-zinc-500">Último: 09/05/2026</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-5 border-t border-zinc-800">
+                    <button onclick="createNewBranch()" 
+                            class="w-full py-3 text-sm font-semibold bg-zinc-800 hover:bg-zinc-700 rounded-2xl flex items-center justify-center gap-2 transition-colors">
+                        <i class="fas fa-plus"></i> <span>Criar Nova Branch</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Versioning Form -->
+            <div class="lg:col-span-7 bg-zinc-900 border border-zinc-800 rounded-3xl p-7">
+                <div class="section-header font-semibold mb-4 flex items-center gap-3">
+                    <i class="fas fa-file-code text-xl"></i> 
+                    <span>Versionamento de Código</span>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="text-xs font-medium text-zinc-400">MENSAGEM DE COMMIT</label>
+                    <input id="commitMessage" type="text" value="feat: adicionar tela nova de gerenciamento e integração GitHub Actions" 
+                           class="w-full bg-zinc-950 border border-zinc-700 focus:border-blue-500 transition-colors mt-1.5 px-4 py-3 rounded-2xl text-sm font-mono">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="text-xs font-medium text-zinc-400">CÓDIGO / ALTERAÇÕES (simulado)</label>
+                    <textarea id="codeInput" rows="5" class="w-full bg-zinc-950 border border-zinc-700 focus:border-blue-500 transition-colors mt-1.5 px-4 py-3 rounded-2xl text-sm font-mono" placeholder="Cole aqui o código ou descreva as mudanças...">// Nova tela HTML interativa
+// Integração com conector GitHub
+// Prepara para GitHub Action que gera .gs + HTML
+// Publica versão no Google Apps Script</textarea>
+                </div>
+                
+                <div class="flex gap-3">
+                    <button onclick="versionCode()" 
+                            class="flex-1 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-2xl transition-all flex items-center justify-center gap-2 text-sm">
+                        <i class="fas fa-upload"></i> <span>VERSIONAR E ENVIAR PARA GITHUB</span>
+                    </button>
+                    
+                    <button onclick="previewChanges()" 
+                            class="px-8 py-3.5 bg-zinc-800 hover:bg-zinc-700 text-white font-medium rounded-2xl transition-colors flex items-center justify-center gap-2 text-sm border border-zinc-700">
+                        <i class="fas fa-eye"></i> <span>Preview</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- GitHub Actions Status -->
+            <div class="lg:col-span-5 bg-zinc-900 border border-zinc-800 rounded-3xl p-7">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="section-header font-semibold flex items-center gap-3">
+                        <i class="fas fa-play-circle text-xl text-orange-400"></i> 
+                        <span>GitHub Actions</span>
+                    </div>
+                    <span class="text-xs px-3 py-1 bg-orange-900/50 text-orange-300 rounded-2xl">Workflow Ativo</span>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between bg-zinc-950 px-4 py-3 rounded-2xl border border-zinc-800 text-sm">
+                        <div>
+                            <div class="font-medium">build-and-deploy-gs.yml</div>
+                            <div class="text-xs text-zinc-500">Cria .gs, HTML, publica versão</div>
+                        </div>
+                        <div class="px-2.5 py-0.5 text-xs bg-emerald-900 text-emerald-300 rounded">SUCCESS</div>
+                    </div>
+                    
+                    <div class="text-xs text-zinc-400 px-1">Última execução: 09/05/2026 21:12 • 47s</div>
+                </div>
+                
+                <button onclick="triggerGitHubAction()" class="mt-5 w-full py-3 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-sm font-semibold rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-orange-900/30 hover:brightness-110 transition-all">
+                    <i class="fas fa-rocket"></i> <span>DISPARAR ACTION AGORA</span>
+                </button>
+            </div>
+            
+            <!-- Published Versions -->
+            <div class="lg:col-span-7 bg-zinc-900 border border-zinc-800 rounded-3xl p-7">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="section-header font-semibold">Versões Publicadas no Google Apps Script</div>
+                    <button onclick="refreshVersions()" class="text-xs flex items-center gap-1 text-zinc-400 hover:text-white">
+                        <i class="fas fa-sync-alt"></i> <span>Atualizar</span>
+                    </button>
+                </div>
+                
+                <div class="overflow-hidden rounded-2xl border border-zinc-800">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="bg-zinc-950">
+                                <th class="px-5 py-3 text-left font-normal text-xs text-zinc-400">VERSÃO</th>
+                                <th class="px-5 py-3 text-left font-normal text-xs text-zinc-400">DATA</th>
+                                <th class="px-5 py-3 text-left font-normal text-xs text-zinc-400">ARQUIVOS</th>
+                                <th class="px-5 py-3 text-left font-normal text-xs text-zinc-400">STATUS</th>
+                                <th class="px-5 py-3"></th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-800 text-xs" id="versionsTable">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="#" onclick="openExecLink('latest'); return false;" 
+                       class="inline-flex items-center gap-2 text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-2xl transition-colors font-medium">
+                        <i class="fas fa-globe"></i> <span>ABRIR /exec (versão latest)</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 bg-zinc-900 border border-zinc-700 text-white px-6 py-3 rounded-3xl shadow-xl flex items-center gap-3">
+        <i class="fas fa-check-circle text-emerald-400"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        // Tailwind script
+        function initTailwind() {
+            document.documentElement.style.setProperty('--accent', '#3b82f6');
+        }
+        
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.textContent = message;
+            toast.className = `fixed bottom-6 right-6 px-6 py-3 rounded-3xl shadow-xl flex items-center gap-3 ${isError ? 'bg-red-900 border-red-700' : 'bg-zinc-900 border-zinc-700'}`;
+            toast.style.display = 'flex';
+            
+            setTimeout(() => {
+                toast.style.transition = 'opacity 0.3s ease';
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                    toast.style.opacity = '1';
+                    toast.style.transition = '';
+                }, 300);
+            }, 2800);
+        }
+        
+        function showProfileModal() {
+            const modal = document.createElement('div');
+            modal.innerHTML = `
+                <div class="fixed inset-0 bg-black/70 flex items-center justify-center z-[100]" onclick="this.remove()">
+                    <div onclick="event.stopImmediatePropagation()" class="glass max-w-md w-full mx-4 border border-zinc-700 rounded-3xl p-8">
+                        <div class="flex justify-between mb-6">
+                            <h3 class="text-xl font-semibold">Perfil do Conector GitHub</h3>
+                            <button onclick="this.closest('.fixed').remove()" class="text-zinc-400 hover:text-white"><i class="fas fa-times"></i></button>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 mb-6">
+                            <img src="https://avatars.githubusercontent.com/u/273719837?v=4" class="w-16 h-16 rounded-2xl ring-4 ring-zinc-700" alt="">
+                            <div>
+                                <div class="text-2xl font-semibold">centralpersa-hash</div>
+                                <div class="text-sm text-zinc-400">ID: 273719837 • Criado em 05/04/2026</div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div class="bg-zinc-950 p-4 rounded-2xl">
+                                <div class="text-xs text-zinc-500">REPOSITÓRIOS</div>
+                                <div class="text-3xl font-semibold">1</div>
+                            </div>
+                            <div class="bg-zinc-950 p-4 rounded-2xl">
+                                <div class="text-xs text-zinc-500">FOLLOWERS</div>
+                                <div class="text-3xl font-semibold">0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 text-xs text-center text-zinc-400">
+                            Conector GitHub ativo via ferramenta remota. Todas as ações são executadas com segurança.
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+        
+        async function listBranches() {
+            showToast('Listando branches via conector GitHub...');
+            // Em produção chamaria o tool github___list_branches
+            setTimeout(() => {
+                showToast('Branches carregados: main, dev, feature/ui, release/v1.2');
+            }, 800);
+        }
+        
+        async function listCommits() {
+            showToast('Buscando commits recentes...');
+            setTimeout(() => {
+                showToast('47 commits carregados. Último: "feat: tela nova de gerenciamento"');
+            }, 900);
+        }
+        
+        async function createNewBranch() {
+            const branchName = prompt('Nome da nova branch (ex: feature/nova-tela):', 'feature/nova-tela');
+            if (!branchName) return;
+            
+            showToast('Criando branch ' + branchName + ' via GitHub...');
+            // Chamaria github___create_branch
+            setTimeout(() => {
+                showToast('Branch ' + branchName + ' criada com sucesso!');
+                // Atualiza métricas fake
+            }, 1200);
+        }
+        
+        async function versionCode() {
+            const message = document.getElementById('commitMessage').value;
+            const code = document.getElementById('codeInput').value;
+            
+            if (!message || !code) {
+                showToast('Preencha a mensagem e o código!', true);
+                return;
+            }
+            
+            const btns = event.currentTarget;
+            showToast('Enviando para GitHub via conector...');
+            
+            // Simula chamada ao tool github___create_or_update_file
+            setTimeout(() => {
+                showToast('Código versionado com sucesso! Commit: ' + message);
+                
+                // Adiciona nova versão na tabela
+                addNewVersion(message);
+                
+                // Atualiza métricas
+                document.querySelectorAll('.metric-card')[0].querySelector('.text-4xl').innerText = parseInt(document.querySelectorAll('.metric-card')[0].querySelector('.text-4xl').innerText) + 1;
+            }, 1500);
+        }
+        
+        function previewChanges() {
+            const code = document.getElementById('codeInput').value;
+            const previewWin = window.open('', '_blank', 'width=900,height=700');
+            previewWin.document.write(`
+                <html><head><title>Preview da Tela</title><style>body{font-family: system-ui; padding: 40px; background: #111; color: #ddd;}</style></head>
+                <body>
+                    <h1>Preview da Nova Tela</h1>
+                    <pre style="background:#222; padding:20px; border-radius:12px; overflow:auto;">${code}</pre>
+                    <p class="text-sm text-zinc-400 mt-4">Isso seria a nova versão do arquivo HTML/GS que será gerado pela Action.</p>
+                </body></html>
+            `);
+        }
+        
+        async function triggerGitHubAction() {
+            showToast('Disparando GitHub Action: build-and-deploy-gs.yml...');
+            
+            setTimeout(() => {
+                showToast('GitHub Action executada! .gs e HTML gerados e enviados para publicação.');
+                
+                // Simula nova versão publicada
+                addNewVersion('chore: build via GitHub Action - .gs + HTML atualizados');
+                
+                // Atualiza contador de ações
+                const actionsCard = document.querySelectorAll('.metric-card')[2];
+                actionsCard.querySelector('.text-4xl').innerText = parseInt(actionsCard.querySelector('.text-4xl').innerText) + 1;
+            }, 2200);
+        }
+        
+        let versionCounter = 12;
+        
+        function addNewVersion(commitMsg) {
+            const tbody = document.getElementById('versionsTable');
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+            
+            versionCounter++;
+            const versionNum = `v1.${versionCounter}`;
+            
+            const row = document.createElement('tr');
+            row.className = 'hover:bg-zinc-950 transition-colors';
+            row.innerHTML = `
+                <td class="px-5 py-3.5 font-mono text-blue-400 font-semibold">${versionNum}</td>
+                <td class="px-5 py-3.5 text-zinc-300">${dateStr}</td>
+                <td class="px-5 py-3.5">
+                    <span class="px-2.5 py-0.5 bg-blue-900/60 text-blue-300 text-[10px] rounded">.gs</span>
+                    <span class="px-2.5 py-0.5 bg-emerald-900/60 text-emerald-300 text-[10px] rounded">.html</span>
+                    <span class="px-2.5 py-0.5 bg-violet-900/60 text-violet-300 text-[10px] rounded">action</span>
+                </td>
+                <td class="px-5 py-3.5">
+                    <span class="version-badge bg-emerald-900 text-emerald-300">PUBLICADA</span>
+                </td>
+                <td class="px-5 py-3.5">
+                    <button onclick="openExecLink('${versionNum}')" class="text-emerald-400 hover:text-emerald-300 text-xs px-3 py-1 rounded-xl border border-emerald-800 hover:bg-emerald-900/30 transition-colors">ABRIR /exec</button>
+                </td>
+            `;
+            tbody.prepend(row);
+            
+            // Atualiza métricas
+            document.querySelectorAll('.metric-card')[1].querySelector('.text-4xl').innerText = versionCounter - 4; // fake published
+        }
+        
+        function openExecLink(version) {
+            const url = `https://script.google.com/macros/s/AKfycb.../exec?version=${version}`; // Placeholder
+            window.open(url, '_blank');
+            showToast(`Abrindo versão ${version} no Google Apps Script /exec...`);
+        }
+        
+        function copyExecLink() {
+            const link = 'https://script.google.com/macros/s/AKfycb.../exec?version=latest';
+            navigator.clipboard.writeText(link).then(() => {
+                showToast('Link /exec copiado para a área de transferência!');
+            });
+        }
+        
+        function refreshVersions() {
+            showToast('Atualizando lista de versões publicadas...');
+            setTimeout(() => {
+                showToast('Versões sincronizadas com o Google Apps Script!');
+            }, 700);
+        }
+        
+        function initVersionsTable() {
+            const tbody = document.getElementById('versionsTable');
+            const initialVersions = [
+                {v: 'v1.11', date: '09/05/2026 19:45', files: '.gs .html', status: 'PUBLICADA'},
+                {v: 'v1.10', date: '08/05/2026 14:22', files: '.gs .html action', status: 'PUBLICADA'},
+                {v: 'v1.9', date: '07/05/2026 11:03', files: '.gs .html', status: 'PUBLICADA'}
+            ];
+            
+            initialVersions.forEach(item => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-zinc-950 transition-colors';
+                row.innerHTML = `
+                    <td class="px-5 py-3.5 font-mono text-blue-400 font-semibold">${item.v}</td>
+                    <td class="px-5 py-3.5 text-zinc-300">${item.date}</td>
+                    <td class="px-5 py-3.5">
+                        ${item.files.split(' ').map(f => `<span class="px-2 py-0.5 text-[10px] rounded ${f.includes('.gs') ? 'bg-blue-900/60 text-blue-300' : f.includes('.html') ? 'bg-emerald-900/60 text-emerald-300' : 'bg-violet-900/60 text-violet-300'}">${f}</span>`).join(' ')}
+                    </td>
+                    <td class="px-5 py-3.5"><span class="version-badge bg-emerald-900 text-emerald-300">${item.status}</span></td>
+                    <td class="px-5 py-3.5">
+                        <button onclick="openExecLink('${item.v}')" class="text-emerald-400 hover:text-emerald-300 text-xs px-3 py-1 rounded-xl border border-emerald-800 hover:bg-emerald-900/30 transition-colors">ABRIR /exec</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Initialize everything
+        function initialize() {
+            initTailwind();
+            initVersionsTable();
+            
+            // Demo: show welcome toast after load
+            setTimeout(() => {
+                showToast('Tela Nova carregada! Conector GitHub ativo e pronto para uso.');
+            }, 1800);
+            
+            // Keyboard shortcut
+            document.addEventListener('keydown', function(e) {
+                if (e.metaKey && e.key === 'Enter') {
+                    e.preventDefault();
+                    versionCode();
+                }
+            });
+            
+            console.log('%c[GS Publisher] Tela Nova inicializada com sucesso.', 'color:#3b82f6');
+        }
+        
+        window.onload = initialize;
+    </script>
+</body>
+</html>
